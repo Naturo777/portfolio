@@ -1,6 +1,6 @@
 # Portfólio · Marcelo Falcão
 
-Site pessoal publicado em **[naturo777.github.io](https://naturo777.github.io/)**, com meus projetos de análise de dados e um resumo profissional.
+Site pessoal publicado em **[naturo777.github.io/portfolio](https://naturo777.github.io/portfolio/)**, com meus projetos de análise de dados e um resumo profissional.
 
 - HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
 - Layout responsivo (celular, tablet e computador), navegação por teclado e suporte a movimento reduzido.
