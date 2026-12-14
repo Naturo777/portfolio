@@ -103,3 +103,52 @@
     iniciar();
   }
 })();
+
+// Carrossel de imagens dos projetos: setas, pontos, teclado, deslizar e avanço automático
+(function () {
+  document.querySelectorAll(".galeria").forEach(function (g) {
+    var trilho = g.querySelector(".galeria-trilho");
+    var slides = g.querySelectorAll(".galeria-slide");
+    var pontos = g.querySelectorAll(".galeria-pontos button");
+    var atual = 0, timer = null;
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var intervalo = parseInt(g.dataset.intervalo, 10) || 4000;
+
+    function ir(i) {
+      atual = (i + slides.length) % slides.length;
+      trilho.style.transform = "translateX(" + (-100 * atual) + "%)";
+      slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k !== atual); });
+      pontos.forEach(function (p, k) { p.setAttribute("aria-current", k === atual); });
+    }
+    function parar() { clearInterval(timer); timer = null; }
+    function iniciar() {
+      parar();
+      if (!reduzido) timer = setInterval(function () { ir(atual + 1); }, intervalo);
+    }
+    function mover(i) { ir(i); iniciar(); }
+
+    g.querySelector(".anterior").addEventListener("click", function () { mover(atual - 1); });
+    g.querySelector(".proxima").addEventListener("click", function () { mover(atual + 1); });
+    pontos.forEach(function (p, k) { p.addEventListener("click", function () { mover(k); }); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") mover(atual - 1);
+      if (e.key === "ArrowRight") mover(atual + 1);
+    });
+    g.addEventListener("mouseenter", parar);
+    g.addEventListener("mouseleave", iniciar);
+    g.addEventListener("focusin", parar);
+    g.addEventListener("focusout", iniciar);
+
+    var x0 = null;
+    g.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    g.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) mover(atual + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener("visibilitychange", function () { document.hidden ? parar() : iniciar(); });
+
+    ir(0);
+    iniciar();
+  });
+})();

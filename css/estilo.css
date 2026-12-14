@@ -132,6 +132,32 @@ p { margin: 0 0 1em; }
 .projeto-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
 .nota { color: var(--texto-3); font-size: 13px; }
 
+/* Carrossel de imagens do projeto */
+.galeria { position: relative; }
+.galeria-trilho { display: flex; height: 100%; transition: transform .5s ease; }
+.galeria-slide { flex: 0 0 100%; margin: 0; position: relative; }
+.galeria-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.galeria-slide figcaption {
+  position: absolute; left: 14px; bottom: 14px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(13, 11, 20, .82); color: var(--texto); font-size: 12px; font-weight: 600;
+}
+.projeto:hover .galeria-slide img { transform: none; }
+.galeria-seta {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(13, 11, 20, .78); color: #fff;
+  opacity: .85; transition: opacity .2s, background .2s;
+}
+.galeria-seta:hover { opacity: 1; background: var(--roxo); }
+.galeria-seta.anterior { left: 12px; }
+.galeria-seta.proxima { right: 12px; }
+.galeria-pontos { position: absolute; right: 14px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
+.galeria-pontos button {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .45); transition: width .25s, background .25s;
+}
+.galeria-pontos button[aria-current="true"] { width: 22px; background: var(--roxo-claro); }
+
 /* Sobre */
 .sobre-grade { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: start; }
 .sobre-grade p { color: var(--texto-2); }
@@ -267,6 +293,7 @@ p { margin: 0 0 1em; }
   .hero-acoes .botao { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .galeria-trilho { transition: none; }
   .carga-preenchimento, .reticencias i, .linha-tempo li.carregando::before { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
