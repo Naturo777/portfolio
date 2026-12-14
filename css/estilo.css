@@ -80,6 +80,11 @@ p { margin: 0 0 1em; }
 .hero-lead { font-size: 1.15rem; color: var(--texto-2); max-width: 36em; margin-bottom: 30px; }
 .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
+/* Frase de destaque entre os projetos, no mesmo padrão do topo */
+.destaque-frase { padding: 40px 0 12px; max-width: 46em; }
+.destaque-titulo { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; margin: 0 0 24px; }
+.destaque-texto { font-size: 1.15rem; color: var(--texto-2); max-width: 36em; margin: 0; }
+
 
 .botao {
   display: inline-flex; align-items: center; gap: 8px;
