@@ -45,11 +45,7 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--borda);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.marca { display: flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font-weight: 700; }
-.marca-sigla {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--roxo), #6d3fe0); color: #fff; font-size: 14px; letter-spacing: .02em;
-}
+.marca { display: flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font-weight: 700; font-size: 18px; }
 .nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 10px; color: var(--texto-2); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav-links a:hover { color: var(--texto); background: var(--cartao); }
@@ -66,8 +62,9 @@ p { margin: 0 0 1em; }
     radial-gradient(520px 320px at 0% 100%, rgba(34, 211, 142, .12), transparent 70%);
 }
 .hero-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.selos-vaga { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; }
 .selo-vaga {
-  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+  display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border: 1px solid rgba(34, 211, 142, .35); border-radius: 999px;
   color: #8ff0c6; background: rgba(34, 211, 142, .08); font-size: 14px; font-weight: 500;
 }
