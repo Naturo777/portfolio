@@ -1,3 +1,6 @@
+// Sinaliza que o JavaScript está ativo (a trajetória só começa apagada nesse caso)
+document.documentElement.classList.add("js");
+
 // Menu do celular e ano do rodapé
 (function () {
   var botao = document.querySelector(".nav-botao");
