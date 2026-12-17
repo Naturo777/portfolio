@@ -156,23 +156,17 @@ document.documentElement.classList.add("js");
   });
 })();
 
-// Relatórios em Power BI: a lista troca o relatório exibido no monitor
+// Relatórios em Power BI: o relatório sob o mouse (ou com foco) é projetado na vitrine
 (function () {
-  var monitor = document.getElementById("pbi-monitor");
-  if (!monitor) return;
-  var tela = monitor.querySelector(".monitor-tela");
-  var img = tela.querySelector("img");
-  var nome = monitor.querySelector(".monitor-nome");
-  var link = monitor.querySelector(".monitor-link");
+  var vitrine = document.getElementById("pbi-monitor");
+  if (!vitrine) return;
+  var tela = vitrine.querySelector("[data-tela]");
+  var imgs = tela.querySelectorAll("img");
+  var nome = vitrine.querySelector(".monitor-nome");
+  var link = vitrine.querySelector(".monitor-link");
   var opcoes = document.querySelectorAll(".pbi-opcao");
   var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cache = {};
-
-  function preCarregar(url) {
-    if (cache[url]) return;
-    cache[url] = new Image();
-    cache[url].src = url;
-  }
+  var espera, troca;
 
   function mostrar(opcao) {
     if (opcao.getAttribute("aria-current") === "true") return;
@@ -184,31 +178,42 @@ document.documentElement.classList.add("js");
     tela.setAttribute("aria-label", "Abrir " + titulo + " no GitHub");
     nome.textContent = titulo;
     function trocar() {
-      img.src = src;
-      img.alt = "Página inicial do relatório " + titulo + " no Power BI";
+      imgs.forEach(function (im) { im.src = src; });
+      imgs[0].alt = "Página inicial do relatório " + titulo + " no Power BI";
     }
+    clearTimeout(troca);
     if (reduzir) { trocar(); return; }
     tela.classList.add("trocando");
-    setTimeout(function () {
+    troca = setTimeout(function () {
       trocar();
       var revelar = function () { tela.classList.remove("trocando"); };
-      if (img.complete) revelar();
-      else img.addEventListener("load", revelar, { once: true });
-    }, 280);
+      if (imgs[0].complete) requestAnimationFrame(revelar);
+      else imgs[0].addEventListener("load", revelar, { once: true });
+    }, 260);
   }
 
   opcoes.forEach(function (opcao) {
+    // Pré-carrega a imagem grande para a projeção não esperar a rede
+    var pre = function () { if (!opcao._pre) { opcao._pre = new Image(); opcao._pre.src = opcao.dataset.img; } };
+    opcao.addEventListener("pointerenter", function (e) {
+      pre();
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(espera);
+      espera = setTimeout(function () { mostrar(opcao); }, 140); // evita piscar ao atravessar a lista
+    });
+    opcao.addEventListener("pointerleave", function () { clearTimeout(espera); });
+    opcao.addEventListener("focus", function () { pre(); mostrar(opcao); });
     opcao.addEventListener("click", function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abrir em nova aba continua funcionando
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // Já projetado pelo mouse: o clique abre o projeto no GitHub
+      if (e.pointerType === "mouse" && opcao.getAttribute("aria-current") === "true") return;
+      if (opcao.getAttribute("aria-current") === "true" && e.detail === 0) return; // Enter no item ativo abre
       e.preventDefault();
       mostrar(opcao);
-      // No celular a lista fica abaixo do monitor: traz o monitor de volta à vista
-      var caixa = monitor.getBoundingClientRect();
+      var caixa = vitrine.getBoundingClientRect();
       if (caixa.bottom < 140 || caixa.top > window.innerHeight - 140) {
-        monitor.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+        vitrine.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
       }
     });
-    opcao.addEventListener("pointerenter", function () { preCarregar(opcao.dataset.img); });
-    opcao.addEventListener("focus", function () { preCarregar(opcao.dataset.img); });
   });
 })();
