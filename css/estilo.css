@@ -153,7 +153,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Relatórios em Power BI: monitor que exibe o relatório escolhido na lista ao lado */
 .pbi { margin-top: 72px; padding-top: 28px; border-top: 2px solid var(--tinta); }
-.pbi-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; margin-bottom: 36px; }
+.pbi-cabeca { display: grid; gap: 10px; margin-bottom: 36px; }
 .pbi-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.012em; margin: 0; }
 .pbi-cabeca p { margin: 0; color: var(--tinta-2); max-width: 40em; }
 .pbi-palco { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start; }
