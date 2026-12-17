@@ -86,7 +86,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero { padding: 96px 0 80px; border-bottom: 1px solid var(--borda); }
 .hero-grade {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  grid-template-areas: "titulo vagas" "texto vagas";
+  grid-template-areas: "titulo lado" "texto lado";
   column-gap: 72px; row-gap: 36px; align-items: start;
 }
 .hero-titulo { grid-area: titulo; }
@@ -95,7 +95,26 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero-lead { font-size: 1.15rem; color: var(--tinta-2); max-width: 34em; margin-bottom: 30px; }
 .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.vagas { grid-area: vagas; align-self: end; border-top: 2px solid var(--tinta); padding-top: 14px; }
+.hero-lado { grid-area: lado; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
+.vagas { border-top: 2px solid var(--tinta); padding-top: 14px; }
+
+/* Ferramentas: esteira de logos que corre sem parar (pausa com o mouse em cima) */
+.ferramentas { min-width: 0; }
+.ferramentas-rotulo { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.esteira {
+  display: flex; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.esteira-trilho { list-style: none; display: flex; flex: none; gap: 10px; margin: 0; padding: 0 10px 0 0; animation: esteira 36s linear infinite; }
+.esteira:hover .esteira-trilho { animation-play-state: paused; }
+.esteira-trilho li {
+  display: grid; justify-items: center; align-content: center; gap: 8px; width: 92px; padding: 14px 6px 10px;
+  border-radius: var(--raio); background: var(--folha); border: 1px solid var(--borda);
+}
+.esteira-trilho img { width: 40px; height: 40px; object-fit: contain; }
+.esteira-trilho span { font-size: 12px; font-weight: 600; color: var(--tinta-2); text-align: center; line-height: 1.2; }
+@keyframes esteira { to { transform: translateX(-100%); } }
 .vagas-rotulo { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--verde); }
 .ponto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
 .vagas ul { list-style: none; margin: 0; padding: 0; }
@@ -295,21 +314,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .botao-enviar { justify-content: center; cursor: pointer; font-family: inherit; }
 .form-nota { margin: 0; color: var(--tinta-3); font-size: 13px; text-align: center; }
 
-/* Logos das tecnologias */
-.logos { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; }
-.logos li {
-  display: grid; justify-items: center; gap: 8px; width: 92px; padding: 14px 6px 10px;
-  border-radius: var(--raio); background: var(--folha); border: 1px solid var(--borda);
-}
-.logos img { width: 40px; height: 40px; object-fit: contain; }
-.logos span { font-size: 12px; font-weight: 600; color: var(--tinta-2); text-align: center; line-height: 1.2; }
-
 .rodape { padding: 32px 0 40px; color: var(--tinta-3); font-size: 14px; border-top: 1px solid var(--borda); }
 .rodape p { margin: 0; }
 
 /* Responsivo */
 @media (max-width: 980px) {
-  .hero-grade { grid-template-columns: 1fr; grid-template-areas: "titulo" "texto" "vagas"; row-gap: 32px; }
+  .hero-grade { grid-template-columns: 1fr; grid-template-areas: "titulo" "texto" "lado"; row-gap: 32px; }
   .sobre-grade { grid-template-columns: 1fr; gap: 32px; }
   .competencias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comp:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -346,13 +356,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .comp + .comp { border-top: 1px solid var(--borda-forte); }
   .formulario { padding: 20px; }
   .contato-botoes .botao { flex: 1 1 auto; justify-content: center; }
-  .logos { gap: 8px; }
-  .logos li { width: calc((100% - 24px) / 4); }
   .marca-nome { font-size: 34px; }
   .hero-acoes .botao { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .galeria-trilho { transition: none; }
+  .esteira { -webkit-mask-image: none; mask-image: none; }
+  .esteira-trilho { flex-wrap: wrap; flex: 1 1 auto; padding: 0; animation: none; }
+  .esteira-trilho[aria-hidden="true"] { display: none; }
   .reticencias i, .linha-tempo li.carregando::before { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
