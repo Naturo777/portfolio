@@ -151,6 +151,32 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .projeto-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
 .nota { color: var(--tinta-3); font-size: 13px; }
 
+/* Relatórios em Power BI: galeria de capturas que abrem o projeto no GitHub */
+.pbi { margin-top: 72px; padding-top: 28px; border-top: 2px solid var(--tinta); }
+.pbi-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 48px; align-items: start; margin-bottom: 32px; }
+.pbi-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; margin: 0; }
+.pbi-cabeca p { margin: 0; color: var(--tinta-2); max-width: 36em; }
+.pbi-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
+.pbi-item { display: flex; flex-direction: column; color: var(--tinta); text-decoration: none; border-radius: var(--raio); }
+.pbi-item:hover { color: var(--tinta); }
+.pbi-foto {
+  display: block; aspect-ratio: 1200 / 668; overflow: hidden; margin-bottom: 14px;
+  border: 1px solid var(--borda-forte); border-radius: var(--raio); background: var(--papel-2);
+  transition: border-color .25s, box-shadow .35s cubic-bezier(.2, .7, .2, 1);
+}
+.pbi-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.pbi-nome {
+  font-family: var(--serifa); font-size: 1.22rem; line-height: 1.2; font-weight: 500;
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  transition: text-decoration-color .2s;
+}
+.pbi-meta { margin-top: 6px; font-family: var(--mono); font-size: 12.5px; color: var(--tinta-3); }
+.pbi-item:hover .pbi-foto, .pbi-item:focus-visible .pbi-foto { border-color: var(--tinta); box-shadow: 0 10px 24px -14px rgba(21, 23, 28, .45); }
+.pbi-item:hover .pbi-foto img { transform: scale(1.025); }
+.pbi-item:hover .pbi-nome, .pbi-item:focus-visible .pbi-nome { text-decoration-color: currentColor; }
+.pbi-item:focus-visible { outline-offset: 6px; }
+.pbi-rodape { margin: 32px 0 0; font-weight: 600; font-size: 15px; }
+
 /* Carrossel de imagens do projeto */
 .galeria { position: relative; }
 .galeria-trilho { display: flex; height: 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -282,6 +308,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .contato-caixa { grid-template-columns: 1fr; gap: 36px; }
   .projeto { grid-template-columns: 1fr; }
   .projeto-foto, .projeto:nth-child(even) .projeto-foto { order: 0; border: 0; border-bottom: 1px solid var(--borda-forte); aspect-ratio: 16 / 9; }
+  .pbi-cabeca { grid-template-columns: 1fr; }
+  .pbi-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
@@ -297,6 +325,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .secao { padding: 64px 0; }
   .projeto-corpo { padding: 24px 22px; }
   .projeto h3 { font-size: 1.5rem; }
+  .pbi { margin-top: 56px; }
+  .pbi-grade { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 520px) {
   .competencias { grid-template-columns: 1fr; }
