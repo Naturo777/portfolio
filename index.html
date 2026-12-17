@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=11">
-  <script src="js/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/estilo.css?v=12">
+  <script src="js/site.js?v=6" defer></script>
   <script src="js/assistentes.js?v=2" defer></script>
 </head>
 <body>
@@ -321,6 +321,47 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="cake-app" aria-labelledby="titulo-cake-app">
+          <div class="cake-app-cabeca">
+            <h3 id="titulo-cake-app">Cake App 1.0</h3>
+            <p>Bem-vindos à cozinha da Cake! Esta é uma plataforma compartilhada para estudos de culinária e atendimento ao cliente.</p>
+          </div>
+
+          <div class="galeria galeria-cake" data-intervalo="5000" role="region" aria-roledescription="carrossel" aria-label="Imagens do Cake App">
+            <div class="galeria-trilho">
+              <figure class="galeria-slide" aria-label="1 de 3">
+                <img src="img/cake-saudacao.webp" width="1600" height="1000" loading="lazy" alt="Cozinha da Cake: a gatinha de chapéu de confeiteira sentada na bancada cumprimenta o cliente num balão de fala, ao lado do quadro de pedidos vazio e do chat no celular">
+                <figcaption>A Cake recebe o cliente</figcaption>
+              </figure>
+              <figure class="galeria-slide" aria-label="2 de 3">
+                <img src="img/cake-pedido-confirmado.webp" width="1600" height="1000" loading="lazy" alt="A Cake sorri enquanto o quadro mostra o pedido de Júlia: bolo M de chocolate com Ninho e moranguinho, um cento de docinhos, retirada em 20/12 às 15h, total de R$ 380,00 e o carimbo Pedido confirmado">
+                <figcaption>Pedido confirmado no quadro</figcaption>
+              </figure>
+              <figure class="galeria-slide slide-convite" aria-label="3 de 3">
+                <div class="convite-foto">
+                  <img src="img/cake-area-do-aluno.webp" width="1000" height="1000" loading="lazy" alt="Área do aluno: a Cake sentada na bancada ao lado da TV que passa a aula 1, Utensílios e bancada pronta">
+                  <figcaption>Área do aluno</figcaption>
+                </div>
+                <div class="convite-acao">
+                  <img class="convite-gatinha" src="img/cake-gatinha.svg" width="240" height="180" alt="">
+                  <button type="button" class="botao botao-primario" data-assistente="cake">Entre na cozinha da Cake!</button>
+                </div>
+              </figure>
+            </div>
+            <button class="galeria-seta anterior" type="button" aria-label="Imagem anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="galeria-seta proxima" type="button" aria-label="Próxima imagem">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="galeria-pontos">
+              <button type="button" aria-label="Ver a Cake recebendo o cliente" aria-current="true"></button>
+              <button type="button" aria-label="Ver o pedido confirmado no quadro"></button>
+              <button type="button" aria-label="Ver a área do aluno"></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
