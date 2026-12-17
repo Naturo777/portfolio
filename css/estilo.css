@@ -175,21 +175,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .pbi-cabeca { display: grid; gap: 10px; margin-bottom: 36px; }
 .pbi-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.012em; margin: 0; }
 .pbi-cabeca p { margin: 0; color: var(--tinta-2); max-width: 40em; }
-.pbi-palco { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.pbi-palco { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 
 /* Pilha de folhas impressas: o relatório escolhido vai para o topo e se endireita */
 .pilha { margin: 0; scroll-margin-top: 88px; }
-.pilha-mesa { display: block; position: relative; aspect-ratio: 16 / 11.2; }
+.pilha-mesa { display: block; position: relative; aspect-ratio: 16 / 10.5; }
 .folha {
   --giro: 0deg; --x: 0%; --y: 0%;
-  position: absolute; left: 7%; right: 7%; top: 6%; padding: 2.4% 2.4% 6.5%;
+  position: absolute; left: 3.5%; right: 3.5%; top: 4.5%; padding: 2% 2% 5.5%;
   background: var(--folha); border: 1px solid var(--borda); border-radius: 2px;
   box-shadow: 0 1px 1px rgba(21, 23, 28, .06), 0 10px 22px -16px rgba(21, 23, 28, .45);
   transform: translate(var(--x), var(--y)) rotate(var(--giro));
   transition: transform .55s cubic-bezier(.16, 1, .3, 1), box-shadow .55s cubic-bezier(.16, 1, .3, 1);
 }
 .folha img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 668; }
-.folha-rodape { position: absolute; left: 2.6%; bottom: 2%; font-family: var(--mono); font-size: 11px; color: var(--tinta-3); opacity: 0; transition: opacity .3s; }
+.folha-rodape { position: absolute; left: 2.2%; bottom: 1.7%; font-family: var(--mono); font-size: 11px; color: var(--tinta-3); opacity: 0; transition: opacity .3s; }
 .folha[data-ativa] .folha-rodape { opacity: 1; }
 /* Cada folha repousa num ângulo próprio, como papéis largados na mesa */
 .folha:nth-child(1) { --giro: -2.2deg; --x: -1.5%; --y: 1.5%; }
