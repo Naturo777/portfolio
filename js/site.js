@@ -120,13 +120,21 @@ document.documentElement.classList.add("js");
     function ir(i) {
       atual = (i + slides.length) % slides.length;
       trilho.style.transform = "translateX(" + (-100 * atual) + "%)";
-      slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k !== atual); });
+      slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k !== atual); s.inert = k !== atual; });
       pontos.forEach(function (p, k) { p.setAttribute("aria-current", k === atual); });
     }
-    function parar() { clearInterval(timer); timer = null; }
+    // A classe "rodando" marca o tempo até a próxima imagem (barra no ponto ativo).
+    g.style.setProperty("--ciclo", intervalo + "ms");
+    function parar() { clearInterval(timer); timer = null; g.classList.remove("rodando"); }
     function iniciar() {
       parar();
-      if (!reduzido) timer = setInterval(function () { ir(atual + 1); }, intervalo);
+      if (reduzido) return;
+      void g.offsetWidth;
+      g.classList.add("rodando");
+      timer = setInterval(function () {
+        ir(atual + 1);
+        g.classList.remove("rodando"); void g.offsetWidth; g.classList.add("rodando");
+      }, intervalo);
     }
     function mover(i) { ir(i); iniciar(); }
 
