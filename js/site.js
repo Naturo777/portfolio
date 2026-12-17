@@ -162,6 +162,9 @@ document.documentElement.classList.add("js");
   if (!vitrine) return;
   var tela = vitrine.querySelector("[data-tela]");
   var imgs = tela.querySelectorAll("img");
+  var folhas = tela.querySelectorAll(".folha");
+  var camada = folhas.length;
+  folhas.forEach(function (f) { if (f.hasAttribute("data-ativa")) f.style.zIndex = ++camada; });
   var nome = vitrine.querySelector(".monitor-nome");
   var link = vitrine.querySelector(".monitor-link");
   var opcoes = document.querySelectorAll(".pbi-opcao");
@@ -180,6 +183,16 @@ document.documentElement.classList.add("js");
     function trocar() {
       imgs.forEach(function (im) { im.src = src; });
       imgs[0].alt = "Página inicial do relatório " + titulo + " no Power BI";
+    }
+    if (folhas.length) {
+      // Pilha: a folha escolhida sobe por cima das outras e as já vistas ficam por baixo, na ordem
+      folhas.forEach(function (f) {
+        var esta = f.dataset.img === src;
+        f.toggleAttribute("data-ativa", esta);
+        f.querySelector("img").alt = esta ? "Página inicial do relatório " + titulo + " no Power BI" : "";
+        if (esta) f.style.zIndex = ++camada;
+      });
+      return;
     }
     clearTimeout(troca);
     if (reduzir) { trocar(); return; }

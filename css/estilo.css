@@ -170,55 +170,38 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .projeto-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
 .nota { color: var(--tinta-3); font-size: 13px; }
 
-/* Relatórios em Power BI: vitrine que projeta o relatório sob o mouse na lista ao lado */
+/* Relatórios em Power BI: pilha de folhas; o relatório sob o mouse na lista vai para o topo */
 .pbi { margin-top: 72px; padding-top: 28px; border-top: 2px solid var(--tinta); }
 .pbi-cabeca { display: grid; gap: 10px; margin-bottom: 36px; }
 .pbi-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.012em; margin: 0; }
 .pbi-cabeca p { margin: 0; color: var(--tinta-2); max-width: 40em; }
 .pbi-palco { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 
-/* Vitrine de holograma: o princípio do fantasma de Pepper (vidro a 45° reflete a imagem de um emissor) */
-.holo { margin: 0; scroll-margin-top: 88px; }
-.holo-vitrine {
-  --luz: cubic-bezier(.16, 1, .3, 1);
-  display: block; position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; isolation: isolate;
-  border-radius: 6px; border: 1px solid var(--tinta);
-  background: linear-gradient(#1d1f24, #101114 85%);
-  perspective: 1100px;
-  box-shadow: 0 22px 40px -26px rgba(21, 23, 28, .55);
+/* Pilha de folhas impressas: o relatório escolhido vai para o topo e se endireita */
+.pilha { margin: 0; scroll-margin-top: 88px; }
+.pilha-mesa { display: block; position: relative; aspect-ratio: 16 / 11.2; }
+.folha {
+  --giro: 0deg; --x: 0%; --y: 0%;
+  position: absolute; left: 7%; right: 7%; top: 6%; padding: 2.4% 2.4% 6.5%;
+  background: var(--folha); border: 1px solid var(--borda); border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(21, 23, 28, .06), 0 10px 22px -16px rgba(21, 23, 28, .45);
+  transform: translate(var(--x), var(--y)) rotate(var(--giro));
+  transition: transform .55s cubic-bezier(.16, 1, .3, 1), box-shadow .55s cubic-bezier(.16, 1, .3, 1);
 }
-/* Chão e fundo da caixa: o canto entre os dois dá profundidade à vitrine */
-.holo-vitrine::before {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 15%; z-index: 0;
-  background: linear-gradient(#1c1e23, #121317); border-top: 1px solid rgba(255, 255, 255, .06);
+.folha img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 668; }
+.folha-rodape { position: absolute; left: 2.6%; bottom: 2%; font-family: var(--mono); font-size: 11px; color: var(--tinta-3); }
+/* Cada folha repousa num ângulo próprio, como papéis largados na mesa */
+.folha:nth-child(1) { --giro: -2.2deg; --x: -1.5%; --y: 1.5%; }
+.folha:nth-child(2) { --giro: 1.6deg;  --x: 2%;    --y: -1%; }
+.folha:nth-child(3) { --giro: -3.4deg; --x: 1%;    --y: 3%; }
+.folha:nth-child(4) { --giro: 2.8deg;  --x: -2%;   --y: 2%; }
+.folha:nth-child(5) { --giro: -1deg;   --x: 2.5%;  --y: 3.5%; }
+.folha:nth-child(6) { --giro: 3.6deg;  --x: -1%;   --y: -.5%; }
+.folha[data-ativa] {
+  --giro: 0deg; --x: 0%; --y: 0%; z-index: 1;
+  box-shadow: 0 1px 1px rgba(21, 23, 28, .08), 0 22px 36px -22px rgba(21, 23, 28, .55);
 }
-/* Imagem refletida: levemente translúcida, flutuando acima do emissor */
-.holo-imagem {
-  position: absolute; left: 9%; right: 9%; bottom: 21%; z-index: 1;
-  transform: rotateX(7deg); transform-origin: 50% 100%;
-  transition: clip-path .7s var(--luz), opacity .5s var(--luz);
-  clip-path: inset(0 0 0 0);
-  /* Reflexo não tem moldura: as bordas se desfazem no escuro */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
-}
-.holo-imagem img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 668; opacity: .86; }
-/* Eco: a segunda reflexão, na face de trás do vidro, um pouco acima e bem fraca */
-.holo-imagem .holo-eco { position: absolute; inset: 0; transform: translateY(-3px); opacity: .07; pointer-events: none; }
-.holo-vitrine.trocando .holo-imagem { clip-path: inset(100% 0 0 0); opacity: .2; }
-/* O vidro: um reflexo diagonal largo e fraco, parado */
-.holo-vidro {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .07) 46%, rgba(255, 255, 255, .02) 54%, transparent 60%);
-}
-/* Emissor: a placa de onde sai a imagem, com a fenda de luz no topo */
-.holo-emissor {
-  position: absolute; left: 18%; right: 18%; bottom: 7%; height: 4.5%; z-index: 3;
-  border-radius: 2px; background: linear-gradient(#2e3138, #1a1c21);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 10px -6px #000;
-}
-.holo-vitrine:focus-visible { outline-offset: 4px; }
+.pilha-mesa:focus-visible { outline-offset: 4px; }
 .monitor-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 22px; font-weight: 600; font-size: 15px; }
 
 .pbi-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
