@@ -155,3 +155,60 @@ document.documentElement.classList.add("js");
     iniciar();
   });
 })();
+
+// Relatórios em Power BI: a lista troca o relatório exibido no monitor
+(function () {
+  var monitor = document.getElementById("pbi-monitor");
+  if (!monitor) return;
+  var tela = monitor.querySelector(".monitor-tela");
+  var img = tela.querySelector("img");
+  var nome = monitor.querySelector(".monitor-nome");
+  var link = monitor.querySelector(".monitor-link");
+  var opcoes = document.querySelectorAll(".pbi-opcao");
+  var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cache = {};
+
+  function preCarregar(url) {
+    if (cache[url]) return;
+    cache[url] = new Image();
+    cache[url].src = url;
+  }
+
+  function mostrar(opcao) {
+    if (opcao.getAttribute("aria-current") === "true") return;
+    opcoes.forEach(function (o) { o.removeAttribute("aria-current"); });
+    opcao.setAttribute("aria-current", "true");
+    var titulo = opcao.dataset.nome;
+    var src = opcao.dataset.img;
+    tela.href = link.href = opcao.href;
+    tela.setAttribute("aria-label", "Abrir " + titulo + " no GitHub");
+    nome.textContent = titulo;
+    function trocar() {
+      img.src = src;
+      img.alt = "Página inicial do relatório " + titulo + " no Power BI";
+    }
+    if (reduzir) { trocar(); return; }
+    tela.classList.add("trocando");
+    setTimeout(function () {
+      trocar();
+      var revelar = function () { tela.classList.remove("trocando"); };
+      if (img.complete) revelar();
+      else img.addEventListener("load", revelar, { once: true });
+    }, 280);
+  }
+
+  opcoes.forEach(function (opcao) {
+    opcao.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abrir em nova aba continua funcionando
+      e.preventDefault();
+      mostrar(opcao);
+      // No celular a lista fica abaixo do monitor: traz o monitor de volta à vista
+      var caixa = monitor.getBoundingClientRect();
+      if (caixa.bottom < 140 || caixa.top > window.innerHeight - 140) {
+        monitor.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+      }
+    });
+    opcao.addEventListener("pointerenter", function () { preCarregar(opcao.dataset.img); });
+    opcao.addEventListener("focus", function () { preCarregar(opcao.dataset.img); });
+  });
+})();

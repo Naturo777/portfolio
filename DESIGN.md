@@ -98,7 +98,7 @@ Cantos pequenos: 6 px em cartões e botões e 3 px em tags. Pílulas totalmente 
 ## Components
 
 - **Cartão de projeto**: captura do dashboard de um lado e corpo do outro, alternando o lado. O corpo segue a ordem fonte dos dados em mono, título em serifa, achado com marca-texto, lista do que foi feito, tags e links.
-- **Galeria de relatórios (Power BI)**: bloco aberto por um fio de 2px em tinta, título em serifa ao lado do texto de apoio. Capturas em grade de três colunas (duas no tablet, uma no celular), cada uma um link inteiro para a pasta do projeto no GitHub: imagem com borda, nome em serifa e linha em mono com a origem e o número de páginas. No hover a borda escurece, a imagem cresce 2,5% e o nome ganha sublinhado.
+- **Monitor de relatórios (Power BI)**: bloco aberto por um fio de 2px em tinta. À esquerda, um monitor desenhado em CSS (moldura em tinta, pé trapezoidal e base) exibe a captura do relatório escolhido em tamanho grande; clicar na tela abre o projeto no GitHub. À direita, a lista dos relatórios com miniatura e nome; o item ativo ganha fundo folha e borda inteira em tinta (nunca uma barra lateral). A troca de imagem é o único movimento: some com desfoque e volta ao carregar, desligada com movimento reduzido. No tablet e no celular a lista desce para baixo do monitor e, ao escolher, a página volta ao monitor.
 - **Botões**: o principal é preenchido com tinta; o secundário é contornado em tinta.
 - **Trajetória**: barra de carregamento vertical em tinta e marcadores circulares; o próximo passo pisca em amarelo.
 
