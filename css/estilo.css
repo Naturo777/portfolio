@@ -266,6 +266,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .galeria-lumi .convite-lumi { width: 104px; height: auto; object-fit: contain; margin-bottom: -14px; position: relative; z-index: 1; pointer-events: none; transform-origin: 50% 100%; }
 .convite-acao .botao { position: relative; font-size: 1.05rem; padding: 15px 26px; cursor: pointer; font-family: inherit; }
 .galeria-lumi .galeria-slide[aria-hidden="false"] .convite-lumi { animation: lumi-espia .7s cubic-bezier(.16, 1, .3, 1) .45s both; }
+/* Etapas: sem caixa, escritas na parede escura da oficina, no canto superior esquerdo de cada captura
+   (o espaço livre acima do botão "Voltar para a loja"). O número é um ponto de solda em cobre. */
+.galeria-lumi .galeria-slide figcaption.etapa {
+  left: 2.4%; top: 3.2%; bottom: auto; max-width: 29%; padding: 0; border-radius: 0; background: none;
+  display: flex; align-items: flex-start; gap: .65em;
+  color: #eef2ef; font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; line-height: 1.35;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+.galeria-lumi .convite-foto figcaption.etapa { max-width: 62%; left: 4%; top: 4.5%; }
+.etapa-num {
+  flex: none; display: grid; place-items: center; width: 1.75em; height: 1.75em; margin-top: -.15em; border-radius: 50%;
+  background: #e08a4f; color: #1a0f08; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: none;
+}
 @keyframes lumi-espia { from { transform: translateY(26px); clip-path: inset(0 0 60% 0); } to { transform: none; clip-path: inset(0 0 0 0); } }
 
 /* Sobre */
@@ -373,7 +386,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .lumi-app-cabeca { grid-template-columns: 1fr; }
   .slide-convite { display: block; }
   .convite-foto { height: 100%; border-right: 0; }
-  .convite-foto figcaption { display: none; }
+  .convite-foto figcaption:not(.etapa) { display: none; }
+  /* No celular a parede livre é estreita: a etapa ganha uma sombra em degradê para ser lida sobre a cena */
+  .galeria-lumi .galeria-slide::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(14, 19, 17, .92), rgba(14, 19, 17, .6) 55%, transparent);
+  }
+  .galeria-lumi .galeria-slide figcaption.etapa,
+  .galeria-lumi .convite-foto figcaption.etapa { z-index: 2; left: 12px; right: 12px; top: 10px; max-width: none; font-size: 13px; }
   .convite-acao { position: absolute; left: 0; right: 0; bottom: 38px; padding: 0 16px; background: none; }
   .galeria-lumi .convite-lumi { display: none; } /* a captura já mostra a Lumi; no celular ela cobriria o circuito */
   .convite-acao .botao { padding: 11px 18px; font-size: .95rem; }
