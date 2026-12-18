@@ -10,7 +10,13 @@
   var rapidas = document.getElementById("chat-rapidas");
   var form = document.getElementById("chat-form");
   var campo = document.getElementById("chat-texto");
-  var atual = null;
+  var reiniciarBtn = document.getElementById("chat-reiniciar");
+  // Uma conversa por assistente. Fechar o chat, clicar fora ou trocar de assistente
+  // deixa a conversa em standby; ela só recomeça pelo botão "Reiniciar" (ou "Recomeçar")
+  // ou quando o pedido é concluído.
+  var conversas = {};
+  var qualAtual = null;
+  var atual = null; // assistente (roteiro) da conversa aberta
   var espera = 0;
 
   function semAcento(t) {
@@ -39,9 +45,51 @@
     });
   }
 
+  // ---------- Estado das conversas (guardado na aba do navegador) ----------
+  function chave(qual) { return "chat-demo-" + qual; }
+  function guardar(qual) {
+    var c = conversas[qual];
+    try {
+      sessionStorage.setItem(chave(qual), JSON.stringify({ log: c.log, opcoes: c.opcoes, estado: c.bot.estado ? c.bot.estado() : null }));
+    } catch (e) { /* navegação privada sem storage: fica só na memória */ }
+  }
+  function novaConversa(qual) {
+    var c = { bot: ASSISTENTES[qual](), log: [], opcoes: [] };
+    conversas[qual] = c;
+    return c.bot.inicio(); // quem chama responde com isto
+  }
+  function recuperar(qual) {
+    if (conversas[qual]) return conversas[qual];
+    try {
+      var salvo = JSON.parse(sessionStorage.getItem(chave(qual)) || "null");
+      if (salvo && salvo.log && salvo.log.length) {
+        var c = { bot: ASSISTENTES[qual](), log: salvo.log, opcoes: salvo.opcoes || [] };
+        if (c.bot.restaurar && salvo.estado) c.bot.restaurar(salvo.estado);
+        conversas[qual] = c;
+        return c;
+      }
+    } catch (e) { /* estado inválido: começa de novo */ }
+    return null;
+  }
+  // Guarda as respostas na conversa na hora; a animação é só a apresentação
+  function registrar(c, respostas) {
+    var lista = Array.isArray(respostas) ? respostas : [respostas];
+    lista.forEach(function (r) { c.log.push({ texto: r.texto, quem: "bot" }); });
+    c.opcoes = lista[lista.length - 1].opcoes || [];
+    return lista;
+  }
+
+  function desenhar(c) {
+    clearTimeout(espera);
+    msgs.textContent = "";
+    c.log.forEach(function (m) { bolha(m.texto, m.quem); });
+    opcoes(c.opcoes);
+  }
+
   // Responde com um pequeno atraso e o indicador "digitando"
   function responder(respostas) {
-    var lista = Array.isArray(respostas) ? respostas : [respostas];
+    var lista = registrar(conversas[qualAtual], respostas);
+    guardar(qualAtual);
     clearTimeout(espera);
     opcoes([]);
     var digitando = document.createElement("div");
@@ -62,11 +110,24 @@
     })();
   }
 
+  function reiniciar() {
+    if (!qualAtual) return;
+    clearTimeout(espera);
+    msgs.textContent = "";
+    opcoes([]);
+    var inicio = novaConversa(qualAtual);
+    atual = conversas[qualAtual].bot;
+    responder(inicio);
+    campo.focus();
+  }
+
   function enviar(texto) {
     texto = String(texto || "").trim();
     if (!texto || !atual) return;
-    bolha(texto, "cliente");
     campo.value = "";
+    if (semAcento(texto) === "recomecar") { reiniciar(); return; }
+    bolha(texto, "cliente");
+    conversas[qualAtual].log.push({ texto: texto, quem: "cliente" });
     responder(atual.responder(texto));
   }
 
@@ -192,6 +253,10 @@
     return {
       nome: "Cake",
       sub: "ajudante da Ferdi Cakes",
+      estado: function () { return s; },
+      restaurar: function (e) { s = e; },
+      // Pedido concluído (ou repassado à confeiteira): o próximo atendimento começa do zero
+      finalizado: function () { return !!s && s.passo === "fim"; },
       inicio: function () {
         s = { passo: "especial", recheios: [] };
         return [
@@ -283,16 +348,27 @@
   var ASSISTENTES = { lumi: criarLumi, cake: criarCake };
 
   function abrir(qual) {
-    atual = ASSISTENTES[qual]();
+    var c = recuperar(qual);
+    if (c && c.bot.finalizado && c.bot.finalizado()) c = null; // pedido já concluído: novo atendimento
+    var mesmaNaTela = c && qualAtual === qual && dialogo.dataset.assistente === qual;
+    qualAtual = qual;
     dialogo.dataset.assistente = qual;
+    if (c) {
+      atual = c.bot;
+      if (!mesmaNaTela) desenhar(c); // retoma a conversa em standby
+    } else {
+      var inicio = novaConversa(qual);
+      atual = conversas[qual].bot;
+      msgs.textContent = "";
+      opcoes([]);
+      clearTimeout(espera);
+      responder(inicio);
+    }
     document.getElementById("chat-avatar").textContent = atual.nome.charAt(0);
     document.getElementById("chat-nome").textContent = atual.nome;
     document.getElementById("chat-sub").textContent = atual.sub;
-    msgs.textContent = "";
-    opcoes([]);
-    clearTimeout(espera);
-    dialogo.showModal();
-    responder(atual.inicio());
+    if (!dialogo.open) dialogo.showModal();
+    msgs.scrollTop = msgs.scrollHeight;
     campo.focus();
   }
 
@@ -301,7 +377,9 @@
     b.addEventListener("click", function () { abrir(b.dataset.assistente); });
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); enviar(campo.value); });
+  if (reiniciarBtn) reiniciarBtn.addEventListener("click", reiniciar);
   dialogo.querySelector(".chat-fechar").addEventListener("click", function () { dialogo.close(); });
   dialogo.addEventListener("click", function (e) { if (e.target === dialogo) dialogo.close(); });
-  dialogo.addEventListener("close", function () { clearTimeout(espera); });
+  // Fechar só minimiza: se a assistente estava "digitando", as respostas já estão na conversa
+  dialogo.addEventListener("close", function () { if (conversas[qualAtual]) desenhar(conversas[qualAtual]); });
 })();

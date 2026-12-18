@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=12">
+  <link rel="stylesheet" href="css/estilo.css?v=13">
   <script src="js/site.js?v=6" defer></script>
-  <script src="js/assistentes.js?v=2" defer></script>
+  <script src="js/assistentes.js?v=3" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -507,7 +507,8 @@
         <strong id="chat-nome"></strong>
         <small id="chat-sub"></small>
       </div>
-      <button type="button" class="chat-fechar" aria-label="Fechar conversa">
+      <button type="button" class="chat-reiniciar" id="chat-reiniciar" title="Apaga a conversa e começa um novo atendimento">Reiniciar</button>
+      <button type="button" class="chat-fechar" aria-label="Minimizar conversa (ela continua de onde parou)">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </header>
