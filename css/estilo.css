@@ -243,30 +243,30 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .galeria-pontos button[aria-current="true"] { width: 22px; background: var(--tinta); }
 
-/* Cake App 1.0: bloco aberto por um fio de tinta, como o monitor do Power BI */
-.cake-app { margin-top: 72px; padding-top: 26px; border-top: 2px solid var(--tinta); }
-.cake-app-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; align-items: end; margin-bottom: 28px; }
-.cake-app-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.015em; margin: 0; }
-.cake-app-cabeca p { margin: 0; max-width: 34em; color: var(--tinta-2); font-size: 1.08rem; }
-.galeria-cake { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--borda-forte); border-radius: var(--raio); background: #e6d7f3; }
-.galeria-cake .galeria-slide img { object-position: center; }
+/* Oficina da Lumi: bloco aberto por um fio de tinta, como o monitor do Power BI */
+.lumi-app { margin-top: 72px; padding-top: 26px; border-top: 2px solid var(--tinta); }
+.lumi-app-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; align-items: end; margin-bottom: 28px; }
+.lumi-app-cabeca h3 { font-family: var(--serifa); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.015em; margin: 0; }
+.lumi-app-cabeca p { margin: 0; max-width: 34em; color: var(--tinta-2); font-size: 1.08rem; }
+.galeria-lumi { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--borda-forte); border-radius: var(--raio); background: #0e1311; } /* a parede da oficina enquanto a imagem carrega */
+.galeria-lumi .galeria-slide img { object-position: center; }
 /* Barra de tempo no ponto ativo: mostra quando a próxima imagem entra */
-.galeria-cake .galeria-pontos button { position: relative; overflow: hidden; }
-.galeria-cake .galeria-pontos button[aria-current="true"] { width: 34px; background: var(--borda-forte); }
-.galeria-cake .galeria-pontos button[aria-current="true"]::after {
+.galeria-lumi .galeria-pontos button { position: relative; overflow: hidden; }
+.galeria-lumi .galeria-pontos button[aria-current="true"] { width: 34px; background: var(--borda-forte); }
+.galeria-lumi .galeria-pontos button[aria-current="true"]::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tinta);
   transform-origin: left; transform: scaleX(1);
 }
-.galeria-cake.rodando .galeria-pontos button[aria-current="true"]::after { animation: ciclo-galeria var(--ciclo, 5000ms) linear both; }
+.galeria-lumi.rodando .galeria-pontos button[aria-current="true"]::after { animation: ciclo-galeria var(--ciclo, 5000ms) linear both; }
 @keyframes ciclo-galeria { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-/* Último slide: a área do aluno à esquerda e o convite à direita */
+/* Último slide: a área de rastreio à esquerda e o convite à direita */
 .slide-convite { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); background: var(--folha); }
 .convite-foto { position: relative; overflow: hidden; border-right: 1px solid var(--borda-forte); }
 .convite-acao { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px 56px; background: var(--papel); }
-.galeria-cake .convite-gatinha { width: 168px; height: auto; object-fit: contain; margin-bottom: -20px; position: relative; z-index: 1; pointer-events: none; transform-origin: 50% 100%; }
+.galeria-lumi .convite-lumi { width: 104px; height: auto; object-fit: contain; margin-bottom: -14px; position: relative; z-index: 1; pointer-events: none; transform-origin: 50% 100%; }
 .convite-acao .botao { position: relative; font-size: 1.05rem; padding: 15px 26px; cursor: pointer; font-family: inherit; }
-.galeria-cake .galeria-slide[aria-hidden="false"] .convite-gatinha { animation: gatinha-espia .7s cubic-bezier(.16, 1, .3, 1) .45s both; }
-@keyframes gatinha-espia { from { transform: translateY(26px); clip-path: inset(0 0 60% 0); } to { transform: none; clip-path: inset(0 0 0 0); } }
+.galeria-lumi .galeria-slide[aria-hidden="false"] .convite-lumi { animation: lumi-espia .7s cubic-bezier(.16, 1, .3, 1) .45s both; }
+@keyframes lumi-espia { from { transform: translateY(26px); clip-path: inset(0 0 60% 0); } to { transform: none; clip-path: inset(0 0 0 0); } }
 
 /* Sobre */
 .sobre-grade { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 72px; align-items: start; }
@@ -369,13 +369,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .cake-app { margin-top: 56px; }
-  .cake-app-cabeca { grid-template-columns: 1fr; }
+  .lumi-app { margin-top: 56px; }
+  .lumi-app-cabeca { grid-template-columns: 1fr; }
   .slide-convite { display: block; }
   .convite-foto { height: 100%; border-right: 0; }
   .convite-foto figcaption { display: none; }
   .convite-acao { position: absolute; left: 0; right: 0; bottom: 38px; padding: 0 16px; background: none; }
-  .galeria-cake .convite-gatinha { width: 72px; margin-bottom: -9px; }
+  .galeria-lumi .convite-lumi { display: none; } /* a captura já mostra a Lumi; no celular ela cobriria o circuito */
   .convite-acao .botao { padding: 11px 18px; font-size: .95rem; }
   .nav-botao { display: inline-flex; }
   .nav-links {
@@ -404,7 +404,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) {
   .galeria-trilho { transition: none; }
-  .galeria-cake .galeria-slide .convite-gatinha { animation: none; }
+  .galeria-lumi .galeria-slide .convite-lumi { animation: none; }
   .esteira { -webkit-mask-image: none; mask-image: none; }
   .esteira-trilho { flex-wrap: wrap; flex: 1 1 auto; padding: 0; animation: none; }
   .esteira-trilho[aria-hidden="true"] { display: none; }
