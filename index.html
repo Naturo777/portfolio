@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=12">
+  <link rel="stylesheet" href="css/estilo.css?v=13">
   <script src="js/site.js?v=6" defer></script>
-  <script src="js/assistentes.js?v=2" defer></script>
+  <script src="js/assistentes.js?v=3" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -355,16 +355,16 @@
             <div class="galeria-trilho">
               <figure class="galeria-slide" aria-label="1 de 3">
                 <img src="img/lumi-saudacao.webp" width="1600" height="1000" loading="lazy" alt="Oficina da Lumi: a lâmpada atrás da bancada responde num balão de fala Prazer, Júlia, ao lado da van da Nexo, do terminal de rastreio e da tela holográfica ainda vazia; no celular, a conversa mostra as seções da loja">
-                <figcaption>A Lumi recebe o cliente</figcaption>
+                <figcaption class="etapa"><span class="etapa-num" aria-hidden="true">1</span><span>Lumi recebe o cliente</span></figcaption>
               </figure>
               <figure class="galeria-slide" aria-label="2 de 3">
                 <img src="img/lumi-pedido-confirmado.webp" width="1600" height="1000" loading="lazy" alt="A Lumi sorri enquanto a tela holográfica mostra o pedido de Júlia: um notebook Atlas 14 e dois fones Eco Buds Pro, frete grátis para MG, total de R$ 4.696,70 e o carimbo Pedido confirmado">
-                <figcaption>Pedido confirmado na tela holográfica</figcaption>
+                <figcaption class="etapa"><span class="etapa-num" aria-hidden="true">2</span><span>Lumi te acompanha pela trilha de atendimento e tira suas dúvidas.</span></figcaption>
               </figure>
               <figure class="galeria-slide slide-convite" aria-label="3 de 3">
                 <div class="convite-foto">
                   <img src="img/lumi-rastreio.webp" width="1000" height="1000" loading="lazy" alt="Área de rastreio: no monitor, a linha do tempo do pedido é um circuito de cobre aceso até a etapa Em trânsito, com o LED verde onde o pacote está; a Lumi explica num balão ao lado">
-                  <figcaption>Rastreio em circuito</figcaption>
+                  <figcaption class="etapa"><span class="etapa-num" aria-hidden="true">3</span><span>Lumi te acompanha até o produto chegar na sua porta!</span></figcaption>
                 </div>
                 <div class="convite-acao">
                   <img class="convite-lumi" src="img/lumi-lampada.svg" width="200" height="270" alt="">
@@ -507,7 +507,8 @@
         <strong id="chat-nome"></strong>
         <small id="chat-sub"></small>
       </div>
-      <button type="button" class="chat-fechar" aria-label="Fechar conversa">
+      <button type="button" class="chat-reiniciar" id="chat-reiniciar" title="Apaga a conversa e começa um novo atendimento">Reiniciar</button>
+      <button type="button" class="chat-fechar" aria-label="Minimizar conversa (ela continua de onde parou)">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </header>
